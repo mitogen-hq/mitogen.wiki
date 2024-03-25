@@ -30,6 +30,10 @@ Origin              Where unsafe is applied
 ``AnsibleModule``   ``ansible.plugins.action.ActionBase._execute_module()`` 
 =================== =========================================================
 
+
+Implementation internals
+------------------------
+
 ``AnsibleUnsafe`` objects are marked by the attribute ``__UNSAFE__=True``.
 In Ansible <= 6 (ansible-core <= 2.13) casting to the base type removes it
 
@@ -43,13 +47,15 @@ In Ansible <= 6 (ansible-core <= 2.13) casting to the base type removes it
 
 In Ansible 7 - 9 (ansible-core 2.14 - 2.16) ``AnsibleUnsafeText`` and
 ``AnsibleUnsafeBytes`` override most methods, so derived values are also
-marked unsafe
+marked unsafe. Use ``AnsibleUnsafeString._strip_unsafe()`` instead
 
 .. code:: pycon
 
     >>> unsafe_text = AnsibleUnsafeText('abc')
     >>> type(str(unsafe_text))
     <class 'ansible.utils.unsafe_proxy.AnsibleUnsafeText'>
+    >>> type(unsafe_text._strip_unsafe())
+    <class 'str'>
 
 Investigation techniques
 ------------------------
