@@ -30,6 +30,27 @@ Origin              Where unsafe is applied
 ``AnsibleModule``   ``ansible.plugins.action.ActionBase._execute_module()`` 
 =================== =========================================================
 
+``AnsibleUnsafe`` objects are marked by the attribute ``__UNSAFE__=True``.
+In Ansible <= 6 (ansible-core <= 2.13) casting to the base type removes it
+
+.. code:: pycon
+
+    >>> unsafe_text = AnsibleUnsafeText('abc')
+    >>> type(unsafe_text)
+    <class 'ansible.utils.unsafe_proxy.AnsibleUnsafeText'>
+    >>> type(str(unsafe_text))
+    <class 'str'>
+
+In Ansible 7 - 9 (ansible-core 2.14 - 2.16) ``AnsibleUnsafeText`` and
+``AnsibleUnsafeBytes`` override most methods, so derived values are also
+marked unsafe
+
+.. code:: pycon
+
+    >>> unsafe_text = AnsibleUnsafeText('abc')
+    >>> type(str(unsafe_text))
+    <class 'ansible.utils.unsafe_proxy.AnsibleUnsafeText'>
+
 Investigation techniques
 ------------------------
 
@@ -123,5 +144,6 @@ Observations
 Informed guesses of rules/design principals
 
 - The Ansible controller is the most valued security boundary, then targets.
+- All templating should/does happen on the controller (80% sure).
 - Ansible targets cannot/should not try to mark a value as safe or unsafe.
   The controller couldn't trust that determination anyway.
