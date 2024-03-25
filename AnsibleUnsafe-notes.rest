@@ -139,6 +139,58 @@ Run Ansible with high verbosity (``-vvv``) to see the resulting traceback
     RuntimeError
     ...
 
+Where/how was an unsafe marking stripped?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Use Ansible >= 7. Modify ``ansible/utils/unsafe_proxy.py`` to write a stack
+trace when ``AnsibleUnsafetext._strip_unsafe()`` is called with a sentinal
+
+.. code:: diff
+
+    --- a/utils/unsafe_proxy.py
+    +++ b/utils/unsafe_proxy.py
+    @@ -55,6 +55,7 @@ __metaclass__ = type
+    
+    import sys
+    import types
+    +import traceback
+    import warnings
+    from sys import intern as _sys_intern
+    from collections.abc import Mapping, Set
+    @@ -202,6 +203,9 @@ class AnsibleUnsafeBytes(bytes, AnsibleUnsafe):
+    
+    class AnsibleUnsafeText(str, AnsibleUnsafe):
+        def _strip_unsafe(self, /):
+    +        if self == 'rumplestiltskin':
+    +            with open('/tmp/rumplestiltskin', 'a') as f:
+    +                traceback.print_stack(file=f)
+            return super().__str__()
+    
+        def __reduce__(self, /):
+
+Run ansible and view the file contents
+
+::
+
+    $ FOO="rumplestiltskin" v312/bin/ansible localhost -e 'foo={{ lookup("env", "FOO") }}' -m debug -a 'msg={{ foo }}'
+    ...
+
+    $ cat /tmp/rumplestiltskin                                                                                        
+      File "/opt/homebrew/Cellar/python@3.12/3.12.2_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/threading.py", line 1030, in _bootstrap
+        self._bootstrap_inner()
+      File "/opt/homebrew/Cellar/python@3.12/3.12.2_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/threading.py", line 1073, in _bootstrap_inner
+        self.run()
+      File "/opt/homebrew/Cellar/python@3.12/3.12.2_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/threading.py", line 1010, in run
+        self._target(*self._args, **self._kwargs)
+      File "/opt/homebrew/Cellar/python@3.12/3.12.2_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/queues.py", line 264, in _feed
+        obj = _ForkingPickler.dumps(obj)
+      File "/opt/homebrew/Cellar/python@3.12/3.12.2_1/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/reduction.py", line 51, in dumps
+        cls(buf, protocol).dump(obj)
+      File ".../ansible/utils/unsafe_proxy.py", line 212, in __reduce__
+        return (self.__class__, (self._strip_unsafe(),))
+      File ".../ansible/utils/unsafe_proxy.py", line 208, in _strip_unsafe
+        traceback.print_stack(file=f)
+
 Discussion
 ----------
 
@@ -146,6 +198,7 @@ Observations
 
 - ``ansible.utils.unsafe_proxy.*`` is only available on the Ansible controller.
   The module isn't part of ``ansible.module_utils``, so not available on targets.
+- Pickling/unpickling does not strip the unsafe marker.
 
 Informed guesses of rules/design principals
 
