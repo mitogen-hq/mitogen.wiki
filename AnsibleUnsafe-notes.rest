@@ -16,7 +16,8 @@ Values considered unsafe generally come from untrusted/external sources,
 e.g.
 
 - result of any lookup ``{{ lookup('env', ...) }}``
-- result of any module executed on a target (e.g. ``command``, ``template``)
+- result of any module executed on a target, e.g. ``command``, ``template``
+- explicitly tagged in YAML, ``may_contain_braces: !unsafe "{{"``
 
 Values are usually marked by calling
 ``ansible.utils.unsafe_proxy.wrap_var()``, which recursively walks
