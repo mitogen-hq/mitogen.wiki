@@ -67,10 +67,10 @@ _imp module is implemented in https://github.com/python/cpython/blob/3.11/Python
 imp.find_module -> (Optional[fobj], Optional[path], (suffix, mode, type_))  # Python 2.x - 3.11
 ```
 
-|            | `import.new_module()` | `types.ModuleType()` |
-|------------|-----------------------|----------------------|
-| Python 2.x |  `bytes` or `unicode` |        `bytes`       |
-| Python 3.x |       `unicode`       |       `unicode`      |
+|            | `import.new_module()` | `sys.modules` | `types.ModuleType()` |
+|------------|-----------------------|---------------|----------------------|
+| Python 2.x |  `bytes` or `unicode` |    `bytes`    |        `bytes`       |
+| Python 3.x |       `unicode`       |   `unicode`   |       `unicode`      |
 
 ```
 ansible_mitogen.module_finder.Module:
