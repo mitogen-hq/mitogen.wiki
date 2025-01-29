@@ -117,5 +117,8 @@ Sources
 * https://peps.python.org/pep-0302/ Import hooks (sys.meta_path, sys.path_hooks)
 * https://peps.python.org/pep-0451/ ModuleSpec for import hooks
 
+Resources
+* https://pypi.org/project/stdlibs/
+
 Issues
 * https://github.com/mitogen-hq/mitogen/issues/1111
