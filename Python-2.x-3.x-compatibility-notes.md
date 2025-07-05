@@ -1,0 +1,28 @@
+## Exception hierachy
+
+Python <= 3.2
+
+- BaseException
+  - Exception
+    - StandardError
+      - EnvironmentError
+         - IOError
+           - socket.error
+         - OSError
+    - select.error
+
+Python >= 3.3
+
+- BaseException
+  - Exception
+    - OSError
+      - BlockingIOError
+      - EnvironmentError
+      - IOError
+      - select.error
+      - socket.error
+
+Refs
+- https://docs.python.org/2/library/exceptions.html#exception-hierarchy
+- https://docs.python.org/3/library/exceptions.html#exception-hierarchy
+- https://docs.python.org/3/whatsnew/3.3.html#pep-3151
