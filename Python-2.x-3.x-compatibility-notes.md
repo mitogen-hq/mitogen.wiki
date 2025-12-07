@@ -39,3 +39,18 @@ Python 3.5+ automatically retries system calls that return EINTR.
 ## Backports
 
 - https://github.com/PythonBackports?tab=repositories
+
+## Files
+
+- `open()`, `os.fdopen()`, etc return
+  - `file` instances in Python 2.x
+  - `io.*` instances in Python 3.x
+- `io` module requires Python >= 2.6
+- `BlockingIOError` requires Python >= 3.3 (first doc mention [Python 3.4](https://docs.python.org/3.4/library/exceptions.html#BlockingIOError))
+
+### Non-blocking behaviour
+
+In non-blocking mode, if n > 0 is specified, and no bytes are available
+- [`io.RawIOBase.read(n)`](https://docs.python.org/3/library/io.html#io.RawIOBase.read) returns `None`
+- [`io.BufferedIOBase.read(n)`](https://docs.python.org/3.14/library/io.html#io.BufferedIOBase.read) is allowed to return `None` or raise `BlockingIOError`. `io` code returns `None`
+- [`io.BufferedReader.read(n)`](https://docs.python.org/3.14/library/io.html#io.BufferedReader.read) is the same as `io.BufferedIOBase.read(n)`
