@@ -54,3 +54,9 @@ In non-blocking mode, if n > 0 is specified, and no bytes are available
 - [`io.RawIOBase.read(n)`](https://docs.python.org/3/library/io.html#io.RawIOBase.read) returns `None`
 - [`io.BufferedIOBase.read(n)`](https://docs.python.org/3.14/library/io.html#io.BufferedIOBase.read) is allowed to return `None` or raise `BlockingIOError`. `io` code returns `None`
 - [`io.BufferedReader.read(n)`](https://docs.python.org/3.14/library/io.html#io.BufferedReader.read) is the same as `io.BufferedIOBase.read(n)`
+
+## subprocess
+
+- Python >= 2.4
+- Python >= 2.6: Popen.send_signal(s), Popen.terminate(), Popen.kill()
+- Python >= 3.3: Popen.communicate(..., timeout)
