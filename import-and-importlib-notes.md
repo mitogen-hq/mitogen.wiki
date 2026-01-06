@@ -1,4 +1,4 @@
-```
+```python
 class module:
     __name__        # Full qualified name. Required.
     __loader__      # Loader object used to load the module. Required. Deprecated.
@@ -11,14 +11,17 @@ class module:
                     # Iterable type other than list indicates a namespace package (PEP 420)
     __file__        # Path of the file (if any) the module was loaded from. Optional.
     __cached__      # Path of cached bytecode (if any) for the module. Optional.
+```
 
+## importlib
+```python
 class importlib._bootstrap.BuiltinImporter
     def is_package(cls, fullname) -> False:
         "built-in modules are never packages."
 
 
 class importlib.abc.MetaPathFinder:
-    def find_spec(fullname, path, target=None)
+    def find_spec(fullname, path, target=None):
         Should return None if this finder can't handle the module.
         Raise ModuleNotFoundError to halt any further search for the module.
     def invalidate_caches()  # Optional
@@ -33,9 +36,12 @@ class importlib.abc.Loader:
 class importlib.abc.PathEntryFinder:
     def find_spec(fullname, target=None)
     def invalidate_caches()  # Optional
+```
 
+## ModuleSpec
 
-importlib.machinery.ModuleSpec:  # Python 3.4+
+```python
+class importlib.machinery.ModuleSpec:  # Python 3.4+
     name            # __name__
     loader          # __loader__
     origin          # __file__
@@ -72,23 +78,30 @@ imp.find_module -> (Optional[fobj], Optional[path], (suffix, mode, type_))  # Py
 | Python 2.x |  `bytes` or `unicode` |    `bytes`    |        `bytes`       |
 | Python 3.x |       `unicode`       |   `unicode`   |       `unicode`      |
 
+## ansible_mitogen.module_finder
+
 ```
 ansible_mitogen.module_finder.Module:
     name    Unqualified name of the module.
     path    Filesystem path of the module.
     kind    One of the constants in `imp`, as returned in `imp.find_module()`
     parent  `ansible_mitogen.module_finder.Module` of parent package (if any).
+```
 
+## pkgutil
+
+```
 pkgutil.ModuleInfo(module_finder, name, ispkg)  # namedtuple, Python 3.6+
 pkgutil.find_loader(full_name)          # Deprecated 3.12, removal 3.14
 pkgutil.get_importer(path_item)
 pkgutil.get_loader(module_or_name)      # Deprecated 3.12, removal 3.14
+```
 
+## sys
+```
 sys.builtin_module_names: tuple         # Python 2.2+, atleast
 sys.stdlib_module_names: frozenset      # Python 3.10, includes platform specific 
                                         # even if not correct platform
-https://pypi.org/project/stdlibs/
-
 
 Module name must be a valid Python identifier
     Python 2: r'[A-Za-z_][A-Za-z0-9_]*'
@@ -111,15 +124,15 @@ Python 3.11:
         <function FileFinder.path_hook.<locals>.path_hook_for_FileFinder at 0x1007e8900>.
     ]
 ```
-Sources
+## Sources
 * https://docs.python.org/3/library/importlib.html
 * https://peps.python.org/pep-0273/ Import from Zip Archives
 * https://peps.python.org/pep-0302/ Import hooks (sys.meta_path, sys.path_hooks)
 * https://peps.python.org/pep-0451/ ModuleSpec for import hooks
 * https://www.python.org/doc/essays/packages/
 
-Resources
+## Resources
 * https://pypi.org/project/stdlibs/
 
-Issues
+## Issues
 * https://github.com/mitogen-hq/mitogen/issues/1111
