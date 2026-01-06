@@ -66,10 +66,21 @@ importlib.util._find_spec(name, path, target=None)
 importlib.util.find_spec(name, package=None)  # Python 3.4+
 importlib.util.spec_from_file_location(nmae, location=None, * loader=None,
                                        submodule_search_locations=...)
+```
+
+## importlib.resources
+
+```python
+importlib.abc.ResourceReader  # Python >= 3.7
+importlib.resources  >= Python 3.7
+importlib.resources.abc.ResourceReader  # Python >= 3.11
+```
+
+## imp
 
 _imp module is implemented in https://github.com/python/cpython/blob/3.11/Python/import.c
 
-
+```python
 imp.find_module -> (Optional[fobj], Optional[path], (suffix, mode, type_))  # Python 2.x - 3.11
 ```
 
