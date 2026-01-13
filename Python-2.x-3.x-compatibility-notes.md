@@ -55,6 +55,16 @@ In non-blocking mode, if n > 0 is specified, and no bytes are available
 - [`io.BufferedIOBase.read(n)`](https://docs.python.org/3.14/library/io.html#io.BufferedIOBase.read) is allowed to return `None` or raise `BlockingIOError`. `io` code returns `None`
 - [`io.BufferedReader.read(n)`](https://docs.python.org/3.14/library/io.html#io.BufferedReader.read) is the same as `io.BufferedIOBase.read(n)`
 
+### In-memory IO
+
+Python 2.x
+- `StringIO.StringIO` accepts byte-strings, or unicode provided every character can be encoded as ASCII.
+- `cStringIO.StringIO` accepts byte-strings.
+
+Python >= 2.6
+- `io.BytesIO` accepts `bytes`
+- `io.StringIO` accepts `unicode`
+
 ## subprocess
 
 - Python >= 2.4
