@@ -64,8 +64,7 @@ importlib.find_loader(name, path=None)  # Python 3.3-3.11
 
 importlib.util._find_spec(name, path, target=None)
 importlib.util.find_spec(name, package=None)  # Python 3.4+
-importlib.util.spec_from_file_location(nmae, location=None, * loader=None,
-                                       submodule_search_locations=...)
+importlib.util.spec_from_file_location(name, location=None, *, loader=None, submodule_search_locations=...)
 ```
 
 ## importlib.resources
