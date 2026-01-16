@@ -136,6 +136,7 @@ Python 3.11:
 ```
 ## Sources
 * https://docs.python.org/3/library/importlib.html
+* https://docs.python.org/3/reference/datamodel.html#module-objects
 * https://peps.python.org/pep-0273/ Import from Zip Archives
 * https://peps.python.org/pep-0302/ Import hooks (sys.meta_path, sys.path_hooks)
 * https://peps.python.org/pep-0451/ ModuleSpec for import hooks
