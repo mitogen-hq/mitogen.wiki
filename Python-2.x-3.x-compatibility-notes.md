@@ -57,27 +57,23 @@ In non-blocking mode, if n > 0 is specified, and no bytes are available
 
 ### In-memory IO
 
-Python 2.x
-- [`StringIO.StringIO`](https://docs.python.org/2/library/stringio.html) 
-  - accepts mix of byte-strings and unicode.
-  - If any input is uncode, then output is unicode, otherwise output is byte-string.
-  - If any input byte-string is not ascii encodable, then `getvalue()` raises `UnicodeError`.
-
-- `cStringIO.StringIO`
+- `cStringIO.StringIO` (Python >= 1.2)
   - accepts mix of byte-strings and ascii encodable unicode.
   - Always outputs a byte-string.
   - `cStringIO.StringIO(some_str)` returns a read-only type, without a `write()` method.
   - `cStringIO.StringIO()` returns a read-write type.
 
-Python >= 2.6
-- [`io.BytesIO`](https://docs.python.org/3/library/io.html#io.BytesIO)
-  - accepts byte-strings
-  - returns byte-strings
+- [`StringIO.StringIO`](https://docs.python.org/2/library/stringio.html) (Python >= 1.5)
+  - accepts mix of byte-strings and unicode.
+  - If any input is uncode, then output is unicode, otherwise output is byte-string.
+  - If any input byte-string is not ascii encodable, then `getvalue()` raises `UnicodeError`.
+
+- [`io.BytesIO`](https://docs.python.org/3/library/io.html#io.BytesIO) (Python >= 2.6)
+  - accepts and returns byte-strings
   - Always same type, always readable and writable
 
-- [`io.StringIO`](https://docs.python.org/3/library/io.html#io.StringIO) accepts unicode strings
-  - accepts unicode strings
-  - returns unicode strings
+- [`io.StringIO`](https://docs.python.org/3/library/io.html#io.StringIO) (Python >= 2.6; native implementation Python >= 2.7)
+  - accepts and returns unicode strings
   - Always same type, always readable and writable
 
 See also https://github.com/mitogen-hq/mitogen/issues/1391, https://gist.github.com/moreati/6e0239e9057e8fda147ce12321011e5d
