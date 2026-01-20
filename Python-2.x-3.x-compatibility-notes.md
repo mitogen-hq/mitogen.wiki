@@ -80,6 +80,8 @@ Python >= 2.6
   - returns unicode strings
   - Always same type, always readable and writable
 
+See also #1391, https://gist.github.com/moreati/6e0239e9057e8fda147ce12321011e5d
+
 ## subprocess
 
 - Python >= 2.4
