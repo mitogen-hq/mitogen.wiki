@@ -58,12 +58,27 @@ In non-blocking mode, if n > 0 is specified, and no bytes are available
 ### In-memory IO
 
 Python 2.x
-- `StringIO.StringIO` accepts byte-strings, or unicode provided every character can be encoded as ASCII.
-- `cStringIO.StringIO` accepts byte-strings.
+- [`StringIO.StringIO`](https://docs.python.org/2/library/stringio.html) 
+  - accepts mix of byte-strings and unicode.
+  - If any input is uncode, then output is unicode, otherwise output is byte-string.
+  - If any input byte-string is not ascii encodable, then `getvalue()` raises `UnicodeError`.
+
+- `cStringIO.StringIO`
+  - accepts mix of byte-strings and ascii encodable unicode.
+  - Always outputs a byte-string.
+  - `cStringIO.StringIO(some_str)` returns a read-only type, without a `write()` method.
+  - `cStringIO.StringIO()` returns a read-write type.
 
 Python >= 2.6
-- `io.BytesIO` accepts `bytes`
-- `io.StringIO` accepts `unicode`
+- [`io.BytesIO`](https://docs.python.org/3/library/io.html#io.BytesIO)
+  - accepts byte-strings
+  - returns byte-strings
+  - Always same type, always readable and writable
+
+- [`io.StringIO`](https://docs.python.org/3/library/io.html#io.StringIO) accepts unicode strings
+  - accepts unicode strings
+  - returns unicode strings
+  - Always same type, always readable and writable
 
 ## subprocess
 
