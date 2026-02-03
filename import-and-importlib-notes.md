@@ -8,8 +8,9 @@ class module:
     __spec__        # ModuleSpec object. Required (except sometimes for __main__).
     __path__        # Search path for modules inside package. Required iif a package.
                     # Presence of __path__ indicates a package.
-                    # Iterable type other than list indicates a namespace package (PEP 420)
+                    # Iterable type other than list indicates an implicit namespace package (PEP 420)
     __file__        # Path of the file (if any) the module was loaded from. Optional.
+                    # Absence indicates an implicit namespace package (PEP 420)
     __cached__      # Path of cached bytecode (if any) for the module. Optional.
 ```
 
@@ -139,6 +140,7 @@ Python 3.11:
 * https://docs.python.org/3/reference/datamodel.html#module-objects
 * https://peps.python.org/pep-0273/ Import from Zip Archives
 * https://peps.python.org/pep-0302/ Import hooks (sys.meta_path, sys.path_hooks)
+* https://peps.python.org/pep-0420/ Implicit Namespace Packages
 * https://peps.python.org/pep-0451/ ModuleSpec for import hooks
 * https://www.python.org/doc/essays/packages/
 
