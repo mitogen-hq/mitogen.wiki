@@ -146,6 +146,7 @@ Python 3.11:
 
 ## Resources
 * https://pypi.org/project/stdlibs/
+* https://github.com/python/cpython/blob/main/Lib/_compat_pickle.py
 
 ## Issues
 * https://github.com/mitogen-hq/mitogen/issues/1111
