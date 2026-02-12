@@ -1,3 +1,5 @@
+The following is a proposed specification for how a controller (``mitogen.master.ModuleResponder``) decides whether to serve a Python module requested by a target (``mitogen.core.Importer``) or deny the request.
+
 fullname
     Fully qualified name of a Python module. E.g. ``foo.bar.baz``.
 
