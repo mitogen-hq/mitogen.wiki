@@ -35,5 +35,6 @@ added: 3.9.0
 backported: none
 
 [`acquireLock()` -> `_prepareFork()`](https://github.com/python/cpython/commit/74723e11109a320e628898817ab449b3dad9ee96)
+2023-09-27
 added: 3.13.0
 backported: none
