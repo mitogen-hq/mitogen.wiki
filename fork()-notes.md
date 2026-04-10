@@ -3,7 +3,7 @@
 Python 3.7+
 Known used by
 
-```
+```console
 ➜  cpython git:(3.7) ✗ ag -l --py -s 'os\.register_at_fork' | grep -v Lib/test | sort
 Lib/logging/__init__.py
 Lib/random.py
