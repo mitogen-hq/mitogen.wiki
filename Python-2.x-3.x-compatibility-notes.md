@@ -78,6 +78,15 @@ In non-blocking mode, if n > 0 is specified, and no bytes are available
 
 See also https://github.com/mitogen-hq/mitogen/issues/1391, https://gist.github.com/moreati/6e0239e9057e8fda147ce12321011e5d
 
+## Special (dunder) methods
+
+|               | 2.x returns    | 3.x returns    |
+|---------------|----------------|----------------|
+| `__bytes__`   | --             | bytes          |
+| `__repr__`    | bytes          | unicode string |
+| `__str__`     | bytes          | unicode string |
+| `__unicode__` | unicode string | --             |
+
 ## subprocess
 
 - Python >= 2.4
