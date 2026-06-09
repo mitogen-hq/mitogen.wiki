@@ -12,6 +12,16 @@ if __name__ == '__main__':
 ```
 
 ```console
+➜  mitogen git:(issue1529) ✗ python3 < main_inspect.py                                      
+dir()=['__annotations__', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__']
+__doc__=None
+__file__='<stdin>'
+__loader__=<class '_frozen_importlib.BuiltinImporter'>
+__name__='__main__'
+__package__=None
+__spec__=None
+```
+```console
 ➜  mitogen git:(issue1529) ✗ python3 main_inspect.py
 dir()=['__annotations__', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__']
 __doc__=None
