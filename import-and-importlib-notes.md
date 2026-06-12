@@ -35,8 +35,8 @@ class importlib.abc.Loader:
         Execute the module. Don't return anything.
 
 class importlib.abc.PathEntryFinder:
-    def find_spec(fullname, target=None)
-    def invalidate_caches()  # Optional
+    def find_spec(fullname, target=None): ...
+    def invalidate_caches()  # Optional: ...
 ```
 
 ## ModuleSpec
@@ -50,12 +50,13 @@ class importlib.machinery.ModuleSpec:  # Python 3.4+
                     # it may indicate a namespace package.
     submodule_search_locations
                     # __path__
-                    # None indicates a non-package.
-                    # List (even empty) indicates a package.
-                    # A custom iterable indicates a namespace package.
+                    # Initialised based on is_package __init__() arg
+                    # None: module is not a package.
+                    # List (empty or otherwise): module is a package.
+                    # Other iterable: module is a namespace package.
     loader_state
     cached          # __cached__
-    parent          # __package__
+    parent          # __package__, computed, read-only
                     # Same as name, if the module is a package.
                     # Otherwise name of parent package,
                     # or empty string if a top-level module.
