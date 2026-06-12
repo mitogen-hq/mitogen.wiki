@@ -23,20 +23,20 @@ class importlib._bootstrap.BuiltinImporter
 
 class importlib.abc.MetaPathFinder:
     def find_spec(fullname, path, target=None):
-        Should return None if this finder can't handle the module.
-        Raise ModuleNotFoundError to halt any further search for the module.
-    def invalidate_caches()  # Optional
+        # Should return None if this finder can't handle the module.
+        # Raise ModuleNotFoundError to halt any further search for the module.
+    def invalidate_caches(): ...  # Optional
 
 class importlib.abc.Loader:
-    def create_module(spec)
-        Return a created module object, or None if the spec should create it.
-        Raise ImportError if anything prevents creation of the module object.
-    def exec_module(spec)
-        Execute the module. Don't return anything.
+    def create_module(spec): ...
+        # Return a created module object, or None if the spec should create it.
+        # Raise ImportError if anything prevents creation of the module object.
+    def exec_module(spec): ...
+        # Execute the module. Don't return anything.
 
 class importlib.abc.PathEntryFinder:
     def find_spec(fullname, target=None): ...
-    def invalidate_caches()  # Optional: ...
+    def invalidate_caches():  # Optional
 ```
 
 ## ModuleSpec
