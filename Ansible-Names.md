@@ -9,4 +9,9 @@ Many plugins are implemented as a Python module, which has a distinct *fully qua
 | ansible.builtin.ping | ansible.modules.dnf                                    | .../ansible/modules/dnf.py                                    |   |
 | amazon.aws.route53   | ansible_collections.amazon.aws.plugins.modules.route53 | .../ansible_collections/amazon/aws/plugins/modules/route53.py |   |
 
+## Module_utils
 
+| Ansible FQCN | Python FQN/fullname                                          | Relative file path                                                  |
+|--------------|--------------------------------------------------------------|---------------------------------------------------------------------|
+| ???          | ansible.module_utils.basic                                   | .../ansible/module_utils/basic.py                                   |
+| ???          | ansible_collections.amazon.aws.plugins.module_utils.botocore | .../ansible_collections/amazon/aws/plugins/module_utils/botocore.py |
