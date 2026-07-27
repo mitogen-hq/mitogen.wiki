@@ -1,1 +1,0 @@
-Ansible modules can be referred to unambiguously by a Fully Qualified Name (FQN), or a short unqualified name that must be resolved before loading/execution. The module `ansible.builtin.ping` is often referred to as just `ping`, or possibly `ansible.legacy.ping`.
