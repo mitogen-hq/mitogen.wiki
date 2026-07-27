@@ -19,3 +19,4 @@
 
 See also
   - https://docs.ansible.com/ansible/devel/reference_appendices/release_and_maintenance.html#ansible-core-support-matrix
+  - https://endoflife.date/ansible
